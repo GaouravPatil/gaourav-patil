@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Network — Health Review</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #18212b; background: #fff; font: 10pt/1.38 Arial, Helvetica, sans-serif; }
+  .top { background: #111923; color: white; padding: 17px 20px 15px; border-bottom: 4px solid #b7d4df; }
+  .eyebrow { color: #b7d4df; font-size: 8pt; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: 23pt; line-height: 1.05; margin: 7px 0 6px; letter-spacing: -.5px; }
+  .sub { color: #cbd5df; font-size: 9pt; }
+  .meta { display: flex; gap: 24px; margin-top: 13px; color: #e3e9ef; font-size: 8pt; }
+  main { padding: 14px 2px 0; }
+  h2 { font-size: 11pt; margin: 12px 0 6px; text-transform: uppercase; letter-spacing: .8px; color: #304a5c; }
+  p { margin: 4px 0 7px; }
+  .lead { font-size: 10pt; }
+  .decision { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 9px 0 12px; }
+  .panel { border: 1px solid #cbd5df; padding: 9px 11px; border-radius: 5px; }
+  .panel.dark { background: #edf3f6; border-color: #b7c9d3; }
+  .label { font-size: 7.5pt; text-transform: uppercase; letter-spacing: .8px; color: #607482; font-weight: bold; }
+  .big { font-size: 16pt; font-weight: 700; margin: 3px 0; }
+  .small { font-size: 8.3pt; color: #40515e; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-top: 4px; }
+  th { background: #eaf0f3; color: #304a5c; text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .4px; }
+  th, td { padding: 5px 6px; border-bottom: 1px solid #d9e0e5; vertical-align: top; }
+  td:first-child { font-weight: bold; white-space: nowrap; width: 9%; }
+  td:nth-child(2) { width: 28%; font-weight: 600; }
+  .foot { border-top: 1px solid #cbd5df; margin-top: 10px; padding-top: 7px; font-size: 7.5pt; color: #5b6872; }
+  .accent { color: #0e5a75; font-weight: 700; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Aeron Systems · AI Research Engineer Intern</div>
+  <h1>Ridgeline Network<br>Health Review</h1>
+  <div class="sub">Six-week weather-station data quality assessment · 1 March – 11 April 2025</div>
+  <div class="meta"><span>8 stations</span><span>48,314 input rows</span><span>10-minute nominal cadence</span><span>42 days</span></div>
+</header>
+<main>
+  <p class="lead"><strong>Coordinator decision:</strong> Do not accept or reject stations wholesale. Retain unaffected channels and periods; exclude only the intervals supported by evidence below. The checker produced <strong>14 review flags</strong> (13 exclusions and 1 deterministic duplicate correction).</p>
+
+  <div class="decision">
+    <section class="panel dark">
+      <div class="label">Send the technician to</div>
+      <div class="big">S07 · Riverbend Farm</div>
+      <div class="small">Wind-speed median fell from 7.2 to 2.05 km/h across adjacent six-hour windows on 26 March and remained depressed. A different-brand anemometer was installed that day.</div>
+    </section>
+    <section class="panel">
+      <div class="label">First check during the one-hour visit</div>
+      <div class="big">Logger scaling</div>
+      <div class="small">Verify the configured pulse/output scale against the replacement model. Then inspect cups, bearings, wiring and mounting; compare against a portable reference instrument before changing calibration.</div>
+    </section>
+  </div>
+
+  <h2>Data disposition by station</h2>
+  <table>
+    <thead><tr><th>Station</th><th>Decision</th><th>Evidence and action</th></tr></thead>
+    <tbody>
+      <tr><td>S01</td><td>Retain</td><td>No material issue detected by the implemented checks. Continue routine monitoring.</td></tr>
+      <tr><td>S02</td><td>Exclude pressure after 21 Mar, 17:20 UTC</td><td>A 6.5 hPa one-step discontinuity follows the logged uncalibrated pressure-board swap. Do not invent an offset; other channels remain usable.</td></tr>
+      <tr><td>S03</td><td>Exclude affected temperature readings</td><td>Four boundary/extreme readings; 481 consecutive readings are exactly 6.5°C for 80 hours (18–21 Mar). Retain other channels.</td></tr>
+      <tr><td>S04</td><td>Exclude 2 Apr, 16:10–16:30 UTC rainfall</td><td>11.0–11.2 mm readings coincide with the same-day note about a blocked funnel and clean-out. Independent rainfall data would resolve the remaining uncertainty.</td></tr>
+      <tr><td>S05</td><td>Exclude RH readings above 100%</td><td>451 readings exceed the physical 100% limit between 7 Mar, 12:10 and 11 Mar, 00:00 UTC. Exclude only offending values; retain in-range readings.</td></tr>
+      <tr><td>S06</td><td>Exclude ambiguous timestamps and final gap</td><td>36 timestamps (24 Mar, 10:10–16:00 UTC) have conflicting measurements; the final 36 expected intervals (11 Apr, 18:00–23:50 UTC) are absent.</td></tr>
+      <tr><td>S07</td><td>Exclude wind speed from 26 Mar, 15:10 UTC</td><td>A sustained level shift follows the different-brand anemometer installation. Verify logger scaling and sensor calibration; do not apply an unsupported correction.</td></tr>
+      <tr><td>S08</td><td>Exclude outage; correct exact duplicates</td><td>214 expected intervals are missing (16–18 Mar), with a corroborating GPS sentence gap. On 5 Apr, 144 timestamps are duplicated with identical payloads; retain one copy per timestamp.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why S07 is the highest-value visit</h2>
+  <p>The wind-speed change is sustained for the remainder of the six-week record and is temporally associated with a physical sensor replacement. A one-hour check can test a specific, actionable hypothesis: the replacement anemometer may require a different logger scaling/configuration. S03 is the second-best candidate: its temperature channel has a severe 80-hour flatline and four extreme values, but the affected period is shorter.</p>
+
+  <div class="foot"><strong>Method and limits:</strong> Logger timestamps are treated as UTC; the expected cadence is read from station metadata. Broad physical bounds, duplicate/gap checks, flatline detection and station-specific maintenance correlation are used. Flags are review decisions, not proof of failure. Pressure/wind offsets are not auto-corrected without calibration evidence. GPS checks cover RMC status and long hourly-record gaps, not full NMEA checksum or satellite-quality validation. Preserve the raw data pack outside the public repository.</div>
+</main>
+</body>
+</html>
