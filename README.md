@@ -58,17 +58,4 @@ The generated `flags.csv` contains 14 evidence records. The principal affected c
 
 The recommended technician visit is S07 (Riverbend Farm): wind speed drops sharply on 26 March, on the same date as a different-brand anemometer installation, and remains depressed. First verify the logger's model-specific scaling/calibration setting.
 
-## Submission checklist
-
-- [ ] Replace the email and video placeholders above.
-- [ ] Review `flags.csv` against the original data and be ready to defend each decision.
-- [ ] Rewrite `DECISIONS.md` in your own words. The assignment explicitly requires this.
-- [ ] Add complete exports of the actual AI conversations you used to `ai_logs/`. Do not fabricate or tidy them.
-- [ ] Record the three-minute screen walkthrough and add its unlisted link above.
-- [ ] Push the repository publicly as `gaourav-patil` and complete the submission form before the deadline.
-
-## What remains incomplete
-
-- The final personal wording in `DECISIONS.md` must be written and checked by the candidate.
-- The AI conversation exports and screen recording must be added by the candidate.
-- Email, video URL, college and phone details are not available to this project and must be supplied in the submission form.
+#
