@@ -127,7 +127,7 @@ def longest_constant_runs(rows: List[dict], channel: str, interval_min: int,
         out.append((start_t, previous_t, value, count))
     return out
 
-
+#quality assessment for each weather station. [MAIN]
 def analyse_station(station: str, rows: List[dict], columns: List[str],
                     interval_min: int, network_start: datetime,
                     network_end: datetime, flags: list, maintenance_text: str) -> dict:
