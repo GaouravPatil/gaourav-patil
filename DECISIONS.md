@@ -1,6 +1,4 @@
-# DECISIONS — candidate working notes
-
-> 
+# DECISIONS — My working notes
 
 ## 1. The visit
 
