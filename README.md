@@ -1,6 +1,6 @@
 Full name: Gaourav Patil
 Email: gaourav073@gmail.com 
-Video: [ADD YOUR UNLISTED 3-MINUTE RECORDING LINK]
+Video: https://drive.google.com/file/d/1zciUUUGrs9uL66YhEa7g4CUmZw5BCfm4/view?usp=drive_link
 Run: python checker.py /path/to/data_pack
 
 # Ridgeline Weather Network — Data Quality Checker
